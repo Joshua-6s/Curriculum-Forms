@@ -1,0 +1,82 @@
+<app-header></app-header>
+
+<div class="page-shell">
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()" novalidate aria-labelledby="formTitle" class="card">
+    <div class="card-head">
+      <h2 id="formTitle">Create Account</h2>
+      <p class="subtitle">Fill in your details below to continue.</p>
+    </div>
+
+    <div class="fields-grid">
+      <!-- Name -->
+      <div class="form-field" [class.invalid]="isInvalid('name')">
+        <label for="name">Full Name</label>
+        <div class="input-wrapper">
+          <input id="name" autocomplete="name" formControlName="name" type="text" placeholder="e.g. Jane Doe" />
+        </div>
+        <div class="error" *ngIf="isInvalid('name')">
+          <span *ngIf="userForm.get('name')?.errors?.['required']">Name is required.</span>
+          <span *ngIf="userForm.get('name')?.errors?.['minlength']">Minimum 3 characters.</span>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-field" [class.invalid]="isInvalid('email')">
+        <label for="email">Email Address</label>
+        <div class="input-wrapper">
+          <input id="email" autocomplete="email" formControlName="email" type="email" placeholder="you@example.com" />
+        </div>
+        <div class="error" *ngIf="isInvalid('email')">
+          <span *ngIf="userForm.get('email')?.errors?.['required']">Email is required.</span>
+          <span *ngIf="userForm.get('email')?.errors?.['email']">Enter a valid email.</span>
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-field" [class.invalid]="isInvalid('phone')">
+        <label for="phone">Phone (10 digits)</label>
+        <div class="input-wrapper">
+          <input id="phone" inputmode="numeric" pattern="[0-9]*" formControlName="phone" type="number" placeholder="0123456789" />
+        </div>
+        <div class="error" *ngIf="isInvalid('phone')">
+          <span *ngIf="userForm.get('phone')?.errors?.['pattern']">Must be exactly 10 digits.</span>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-field full" [class.invalid]="isInvalid('password')">
+        <label for="password">Password</label>
+        <div class="input-wrapper password-wrapper">
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            autocomplete="new-password"
+            formControlName="password"
+            placeholder="••••••••" />
+          <button type="button" class="ghost-btn toggle" (click)="togglePassword()" [attr.aria-pressed]="showPassword">
+            <span *ngIf="!showPassword">Show</span>
+            <span *ngIf="showPassword">Hide</span>
+          </button>
+        </div>
+        <div class="strength" *ngIf="userForm.get('password')?.value">
+          <div class="bar" [style.--strength]="passwordStrength().percent"></div>
+          <span class="strength-label"
+                [class.medium]="passwordStrength().level === 'medium'"
+                [class.strong]="passwordStrength().level === 'strong'">{{ passwordStrength().label }}</span>
+        </div>
+        <div class="error" *ngIf="isInvalid('password')">
+          <span *ngIf="userForm.get('password')?.errors?.['required']">Password is required.</span>
+          <span *ngIf="userForm.get('password')?.errors?.['minlength']">At least 6 characters.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="userForm.invalid || submitting">
+        Submit
+        <span *ngIf="!submitting" style="color: white;">Create Account</span>
+        <span *ngIf="submitting" class="spinner"></span>
+      </button>
+    </div>
+  </form>
+</div>

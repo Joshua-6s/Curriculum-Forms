@@ -1,3 +1,7 @@
 import { Routes } from '@angular/router';
-
-export const routes: Routes = [];
+import { Mainform } from './mainform/mainform';
+import { Header } from './header/header';
+export const routes: Routes = [
+    {path: '', component:Header},
+    {path: 'form', component:Mainform}
+];
